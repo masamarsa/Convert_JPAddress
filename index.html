@@ -21,18 +21,19 @@
 				</div>
 			</form>
 
-			<section class="results" aria-labelledby="result-heading" aria-live="polite">
+			<section class="results" aria-labelledby="result-heading">
 				<h2 id="result-heading">変換結果</h2>
 				<div class="result-row">
 					<label for="result_1">住所1 · 町名まで</label>
 					<output id="result_1" for="getAddress"></output>
-					<button type="button" disabled>コピー</button>
+					<button type="button" data-copy-target="result_1" aria-label="住所1をコピー" disabled>コピー</button>
 				</div>
 				<div class="result-row">
 					<label for="result_2">住所2 · 番地・建物名</label>
 					<output id="result_2" for="getAddress"></output>
-					<button type="button" disabled>コピー</button>
+					<button type="button" data-copy-target="result_2" aria-label="住所2をコピー" disabled>コピー</button>
 				</div>
+				<p id="copyStatus" role="status"></p>
 			</section>
 		</main>
 	</body>
