@@ -1,37 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="google" content="notranslate" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-		<meta name="application-name" content="Address converter" />
-		<meta name="author" content="MarSa" />
-		<meta name="description" content="住所をいろいろなスタイルに変換できる便利ツールです。コピー機能付き。" />
-		<meta name="generator" content="No generator" />
-		<meta name="keywords" content="住所,アドレス,変換,便利,便利ツール,変換ツール,区切り,スペース,カンマ,コンマ,タブ,スペース区切り,カンマ区切り,コンマ区切り,タブ区切り" />
-		<meta />
-		<link rel="stylesheet" href="./CSS/app.css">
-		<style></style>
-		<script type="tex/javascript"></script>
-		<script type="text/javascript" src="./JS/app.js"></script>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="日本の住所を町名までと番地・建物名に分けるツールです。" />
+		<link rel="stylesheet" href="./CSS/app.css" />
+		<script src="./JS/app.js" defer></script>
 		<title>住所変換ツール</title>
 	</head>
-
 	<body>
-		<div>
-			<span>住所 : </span>
-			<input type="text" id="getAddress" />
-			<button type="button" id="covertButton">変換</button>
-		</div>
-		<div>
-			<span>住所1: </span>
-			<span id="result_1"></span>
-			<button type="button" id="copyResult">コピー</button>
-		</div>
-		<div>
-			<span>住所2: </span>
-			<span id="result_2"></span>
-			<button type="button" id="copyResult">コピー</button>
-		</div>
+		<main>
+			<h1>住所変換ツール</h1>
+			<p class="intro">日本の住所を「町名まで」と「番地・建物名」に分けます。</p>
+
+			<form id="addressForm">
+				<label for="getAddress">日本の住所</label>
+				<div class="input-row">
+					<input type="text" id="getAddress" required placeholder="例　東京都千代田区丸の内１丁目９番１号" />
+					<button type="submit" id="covertButton">変換</button>
+				</div>
+			</form>
+
+			<section class="results" aria-labelledby="result-heading" aria-live="polite">
+				<h2 id="result-heading">変換結果</h2>
+				<div class="result-row">
+					<label for="result_1">住所1 · 町名まで</label>
+					<output id="result_1" for="getAddress"></output>
+					<button type="button" disabled>コピー</button>
+				</div>
+				<div class="result-row">
+					<label for="result_2">住所2 · 番地・建物名</label>
+					<output id="result_2" for="getAddress"></output>
+					<button type="button" disabled>コピー</button>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>

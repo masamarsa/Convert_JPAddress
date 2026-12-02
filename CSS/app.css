@@ -1,10 +1,145 @@
-input#getAddress {
-    width: 35rem;
-    margin: 5pt
+:root {
+	color: #172b28;
+	background: #eef4f1;
+	font-family: system-ui, "Noto Sans CJK JP", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: clamp(1rem, 6vw, 4.5rem) 1rem;
+}
+
+main {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: clamp(1.25rem, 5vw, 3rem);
+	border: 1px solid #dae6df;
+	border-radius: 1.25rem;
+	background: #fff;
+	box-shadow: 0 1rem 3rem #173f2b0d;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(1.65rem, 5vw, 2.25rem);
+}
+
+.intro {
+	margin: .6rem 0 2rem;
+	color: #485f58;
+	line-height: 1.7;
+}
+
+label {
+	display: block;
+	margin-bottom: .45rem;
+	font-size: .9rem;
+	font-weight: 700;
+}
+
+.input-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .65rem;
+}
+
+input,
+button {
+	padding: .75rem .9rem;
+	border: 1px solid #a6bbb1;
+	border-radius: .55rem;
+	font: inherit;
+}
+
+input {
+	width: 100%;
+	color: inherit;
+	background: #fff;
+}
+
+input::placeholder {
+	color: #5f746b;
 }
 
 button {
-    margin: 2pt;
-    text-align: center;
-    font-weight: normal;
+	min-height: 2.75rem;
+	color: #1f5243;
+	background: #fff;
+	cursor: pointer;
+	font-weight: 700;
+}
+
+button:hover:not(:disabled) {
+	background: #e6f3ed;
+}
+
+button:disabled {
+	color: #556b62;
+	background: #f3f7f5;
+	cursor: default;
+}
+
+button[type="submit"] {
+	padding-inline: 1.3rem;
+	border-color: #1b604c;
+	color: #fff;
+	background: #1b604c;
+}
+
+button[type="submit"]:hover {
+	background: #124938;
+}
+
+:focus-visible {
+	outline: 2px solid #22745d;
+	outline-offset: 2px;
+}
+
+.results {
+	margin-top: 1.7rem;
+	padding-top: 1.35rem;
+	border-top: 1px solid #dce7e0;
+}
+
+h2 {
+	margin: 0 0 .85rem;
+	font-size: 1.1rem;
+}
+
+.result-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: stretch;
+	gap: .35rem .65rem;
+	margin-top: .85rem;
+}
+
+.result-row label {
+	grid-column: 1 / -1;
+	margin: 0;
+}
+
+output {
+	min-height: 2.75rem;
+	padding: .65rem .8rem;
+	border-radius: .55rem;
+	background: #f1f6f3;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+output:empty::before {
+	color: #63786e;
+	content: "—";
+}
+
+@media (max-width: 32rem) {
+	.input-row {
+		grid-template-columns: 1fr;
+	}
 }
