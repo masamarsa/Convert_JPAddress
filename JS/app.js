@@ -5,8 +5,11 @@
 	const input = document.getElementById("getAddress");
 	const areaResult = document.getElementById("result_1");
 	const numberResult = document.getElementById("result_2");
+	const separator = document.getElementById("separator");
+	const combinedResult = document.getElementById("combinedResult");
 	const copyStatus = document.getElementById("copyStatus");
 	const copyButtons = document.querySelectorAll("[data-copy-target]");
+	const delimiters = { space: " ", comma: ",", tab: "\t" };
 	let copyRequest = 0;
 
 	function splitAddress(value) {
@@ -33,15 +36,32 @@
 		return [address, ""];
 	}
 
-	function updateResults(area, number) {
-		areaResult.textContent = area;
-		numberResult.textContent = number;
+	function quoteCsvField(value) {
+		return /[",\r\n]/u.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+	}
+
+	function updateCombinedResult() {
+		const fields = [areaResult.textContent, numberResult.textContent].filter(Boolean);
+		const delimiter = delimiters[separator.value];
+
+		if (separator.value === "comma") {
+			combinedResult.textContent = fields.map(quoteCsvField).join(delimiter);
+		} else {
+			combinedResult.textContent = fields.join(delimiter);
+		}
+
 		copyRequest += 1;
 		copyStatus.textContent = "";
 
 		for (const button of copyButtons) {
 			button.disabled = !document.getElementById(button.dataset.copyTarget).textContent;
 		}
+	}
+
+	function updateResults(area, number) {
+		areaResult.textContent = area;
+		numberResult.textContent = number;
+		updateCombinedResult();
 	}
 
 	function copyWithSelection(value, button) {
@@ -84,6 +104,8 @@
 			}
 		});
 	}
+
+	separator.addEventListener("change", updateCombinedResult);
 
 	input.addEventListener("input", () => {
 		input.setCustomValidity("");

@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="日本の住所を町名までと番地・建物名に分けるツールです。" />
+		<meta name="description" content="日本の住所を町名までと番地・建物名に分け、スペース・カンマ・タブ区切りでコピーできます。" />
 		<link rel="stylesheet" href="./CSS/app.css" />
 		<script src="./JS/app.js" defer></script>
 		<title>住所変換ツール</title>
@@ -17,7 +17,7 @@
 				<label for="getAddress">日本の住所</label>
 				<div class="input-row">
 					<input type="text" id="getAddress" required placeholder="例　東京都千代田区丸の内１丁目９番１号" />
-					<button type="submit" id="covertButton">変換</button>
+					<button type="submit" id="convertButton">変換</button>
 				</div>
 			</form>
 
@@ -33,8 +33,25 @@
 					<output id="result_2" for="getAddress"></output>
 					<button type="button" data-copy-target="result_2" aria-label="住所2をコピー" disabled>コピー</button>
 				</div>
-				<p id="copyStatus" role="status"></p>
 			</section>
+
+			<section class="results" aria-labelledby="combined-heading">
+				<h2 id="combined-heading">まとめて出力</h2>
+				<div class="format-row">
+					<label for="separator">区切り形式</label>
+					<select id="separator">
+						<option value="space">スペース区切り</option>
+						<option value="comma">カンマ区切り</option>
+						<option value="tab">タブ区切り</option>
+					</select>
+				</div>
+				<div class="result-row">
+					<output id="combinedResult" for="getAddress separator" aria-label="まとめた住所"></output>
+					<button type="button" data-copy-target="combinedResult" aria-label="まとめた住所をコピー" disabled>コピー</button>
+				</div>
+			</section>
+
+			<p id="copyStatus" role="status"></p>
 		</main>
 	</body>
 </html>
