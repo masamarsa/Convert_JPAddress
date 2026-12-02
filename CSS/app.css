@@ -143,3 +143,22 @@ output:empty::before {
 		grid-template-columns: 1fr;
 	}
 }
+
+#copyStatus {
+	margin: .7rem 0 0;
+	color: #1b604c;
+	font-size: .9rem;
+	line-height: 1.45;
+}
+
+#copyStatus:empty {
+	margin: 0;
+}
+
+.clipboard-buffer {
+	position: fixed;
+	top: 0;
+	left: 0;
+	opacity: 0;
+	pointer-events: none;
+}

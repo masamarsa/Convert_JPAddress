@@ -5,6 +5,9 @@
 	const input = document.getElementById("getAddress");
 	const areaResult = document.getElementById("result_1");
 	const numberResult = document.getElementById("result_2");
+	const copyStatus = document.getElementById("copyStatus");
+	const copyButtons = document.querySelectorAll("[data-copy-target]");
+	let copyRequest = 0;
 
 	function splitAddress(value) {
 		const address = value.trim();
@@ -30,14 +33,61 @@
 		return [address, ""];
 	}
 
-	function clearResults() {
-		areaResult.textContent = "";
-		numberResult.textContent = "";
+	function updateResults(area, number) {
+		areaResult.textContent = area;
+		numberResult.textContent = number;
+		copyRequest += 1;
+		copyStatus.textContent = "";
+
+		for (const button of copyButtons) {
+			button.disabled = !document.getElementById(button.dataset.copyTarget).textContent;
+		}
+	}
+
+	function copyWithSelection(value, button) {
+		const buffer = document.createElement("textarea");
+		buffer.value = value;
+		buffer.readOnly = true;
+		buffer.className = "clipboard-buffer";
+		document.body.append(buffer);
+		buffer.select();
+
+		try {
+			return document.execCommand("copy");
+		} catch {
+			return false;
+		} finally {
+			buffer.remove();
+			button.focus({ preventScroll: true });
+		}
+	}
+
+	for (const button of copyButtons) {
+		button.addEventListener("click", async () => {
+			const result = document.getElementById(button.dataset.copyTarget);
+			const request = ++copyRequest;
+			copyStatus.textContent = "";
+			let copied = false;
+
+			try {
+				await navigator.clipboard.writeText(result.textContent);
+				copied = true;
+			} catch {
+				if (request !== copyRequest) return;
+				copied = copyWithSelection(result.textContent, button);
+			}
+
+			if (request === copyRequest) {
+				copyStatus.textContent = copied
+					? "コピーしました。"
+					: "コピーできませんでした。結果を選択して手動でコピーしてください。";
+			}
+		});
 	}
 
 	input.addEventListener("input", () => {
 		input.setCustomValidity("");
-		clearResults();
+		updateResults("", "");
 	});
 
 	form.addEventListener("submit", (event) => {
@@ -50,7 +100,6 @@
 		}
 
 		const [area, number] = splitAddress(input.value);
-		areaResult.textContent = area;
-		numberResult.textContent = number;
+		updateResults(area, number);
 	});
 })();
