@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="日本の住所を町名までと番地・建物名に分け、スペース・カンマ・タブ区切りでコピーできます。" />
+		<meta name="description" content="日本の住所を最大5区分に分け、スペース・カンマ・タブ区切りでコピーできます。" />
 		<link rel="stylesheet" href="./CSS/app.css" />
 		<script src="./JS/app.js" defer></script>
 		<title>住所変換ツール</title>
@@ -11,7 +11,7 @@
 	<body>
 		<main>
 			<h1>住所変換ツール</h1>
-			<p class="intro">日本の住所を「町名まで」と「番地・建物名」に分けます。</p>
+			<p class="intro">日本の住所を都道府県・市区町村・町名・番地・建物名に分けます。</p>
 
 			<form id="addressForm">
 				<label for="getAddress">日本の住所</label>
@@ -23,15 +23,51 @@
 
 			<section class="results" aria-labelledby="result-heading">
 				<h2 id="result-heading">変換結果</h2>
-				<div class="result-row">
-					<label for="result_1">住所1 · 町名まで</label>
-					<output id="result_1" for="getAddress"></output>
-					<button type="button" data-copy-target="result_1" aria-label="住所1をコピー" disabled>コピー</button>
+				<div class="format-row">
+					<label for="splitMode">分割区分</label>
+					<select id="splitMode">
+						<option value="detailed">5区分</option>
+						<option value="compact">2区分</option>
+					</select>
 				</div>
-				<div class="result-row">
-					<label for="result_2">住所2 · 番地・建物名</label>
-					<output id="result_2" for="getAddress"></output>
-					<button type="button" data-copy-target="result_2" aria-label="住所2をコピー" disabled>コピー</button>
+				<div id="detailedResults">
+					<div class="result-row">
+						<label for="prefecture">都道府県</label>
+						<output id="prefecture" for="getAddress"></output>
+						<button type="button" data-copy-target="prefecture" aria-label="都道府県をコピー" disabled>コピー</button>
+					</div>
+					<div class="result-row">
+						<label for="municipality">市区町村</label>
+						<output id="municipality" for="getAddress"></output>
+						<button type="button" data-copy-target="municipality" aria-label="市区町村をコピー" disabled>コピー</button>
+					</div>
+					<div class="result-row">
+						<label for="town">町名</label>
+						<output id="town" for="getAddress"></output>
+						<button type="button" data-copy-target="town" aria-label="町名をコピー" disabled>コピー</button>
+					</div>
+					<div class="result-row">
+						<label for="block">番地</label>
+						<output id="block" for="getAddress"></output>
+						<button type="button" data-copy-target="block" aria-label="番地をコピー" disabled>コピー</button>
+					</div>
+					<div class="result-row">
+						<label for="building">建物名・部屋番号</label>
+						<output id="building" for="getAddress"></output>
+						<button type="button" data-copy-target="building" aria-label="建物名・部屋番号をコピー" disabled>コピー</button>
+					</div>
+				</div>
+				<div id="compactResults" hidden>
+					<div class="result-row">
+						<label for="result_1">住所1 · 町名まで</label>
+						<output id="result_1" for="getAddress"></output>
+						<button type="button" data-copy-target="result_1" aria-label="住所1をコピー" disabled>コピー</button>
+					</div>
+					<div class="result-row">
+						<label for="result_2">住所2 · 番地・建物名</label>
+						<output id="result_2" for="getAddress"></output>
+						<button type="button" data-copy-target="result_2" aria-label="住所2をコピー" disabled>コピー</button>
+					</div>
 				</div>
 			</section>
 
