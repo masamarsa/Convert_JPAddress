@@ -16,9 +16,10 @@
 			<form id="addressForm">
 				<label for="getAddress">日本の住所</label>
 				<div class="input-row">
-					<input type="text" id="getAddress" required placeholder="例　東京都千代田区丸の内１丁目９番１号" />
+					<input type="text" id="getAddress" aria-describedby="privacy-note" autocomplete="off" required placeholder="例　東京都千代田区丸の内１丁目９番１号" />
 					<button type="submit" id="convertButton">変換</button>
 				</div>
+				<p id="privacy-note" class="privacy-note">入力した住所と変換結果はブラウザー内で処理します。本ツールは運営者への送信や保存を行わず、アクセス解析も使用しません。ページを開く際は、配信元の GitHub Pages がセキュリティ目的で IP アドレスを記録します。 <a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages の説明</a></p>
 			</form>
 
 			<section class="results" aria-labelledby="result-heading">
