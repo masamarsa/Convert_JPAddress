@@ -181,3 +181,14 @@ output:empty::before {
 	opacity: 0;
 	pointer-events: none;
 }
+
+.privacy-note {
+	margin: .7rem 0 0;
+	color: #485f58;
+	font-size: .875rem;
+	line-height: 1.65;
+}
+
+.privacy-note a {
+	color: #1b604c;
+}
